@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hack the New Year 2027</title>
+<meta name="claude:search" content="A New Year 2027 website styled as a hacker command center. Visitors pass a boot screen, watch a live countdown, use an interactive terminal, generate a hacker ID card, track ten cybersecurity learning missions and launch fireworks. Black background with neon green, blue and purple digital rain, in the spirit of The Matrix.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The future is yours to exploit. Ethically. A New Year command center with a live countdown, a working terminal, hacker ID cards and ten cybersecurity missions for 2027.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hack the New Year 2027">
+<meta property="og:description" content="The future is yours to exploit. Ethically.">
+<meta property="og:image" content="https://mithleshrana450.github.io/hack-the-new-year-2027/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Tektur:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<canvas id="bgRain" aria-hidden="true"></canvas>
+
+<!-- Intro -->
+<div id="intro" role="dialog" aria-modal="true" aria-label="Secure connection">
+  <div class="boot">
+    <div id="bootLines" aria-live="polite"></div>
+    <button id="enterBtn" class="btn btn-enter" type="button"><span>Enter the system</span></button>
+    <p class="boot-hint">Press <kbd>Enter</kbd> or tap anywhere to skip the boot sequence</p>
+  </div>
+</div>
+
+<div id="site">
+  <a class="skip" href="#dashboard">Skip to content</a>
+
+  <header class="top">
+    <a class="brand" href="#dashboard" aria-label="Hack the New Year 2027, back to top"><b>H</b>NY<i>//</i>2027</a>
+    <nav id="nav" aria-label="Main">
+      <a href="#dashboard">Dashboard</a>
+      <a href="#identity">Identity</a>
+      <a href="#missions">Missions</a>
+      <a href="#celebration">Celebration</a>
+      <a href="#share">Share</a>
+    </nav>
+    <div class="tools">
+      <button id="soundBtn" type="button" aria-pressed="false">Sound <span>off</span></button>
+      <button id="fxBtn" type="button" aria-pressed="true">Effects <span>on</span></button>
+      <button id="keysBtn" type="button" aria-label="Keyboard shortcuts">?</button>
+      <button id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Dashboard -->
+    <section id="dashboard" aria-labelledby="siteTitle">
+      <div class="hero">
+        <canvas id="heroRain" aria-hidden="true"></canvas>
+        <div class="hero-foot">
+          <div class="hero-title">
+            <h1 id="siteTitle" class="glitch" data-text="Hack the New Year 2027">Hack the New Year 2027</h1>
+            <p>The future is yours to exploit. <strong>Ethically.</strong></p>
+          </div>
+          <div class="count" role="timer" aria-labelledby="countLabel">
+            <p id="countLabel">Time until 2027 breaches your timezone</p>
+            <div class="count-row">
+              <div><span id="cdD" class="digits">00</span><small>days</small></div>
+              <div><span id="cdH" class="digits">00</span><small>hours</small></div>
+              <div><span id="cdM" class="digits">00</span><small>minutes</small></div>
+              <div><span id="cdS" class="digits">00</span><small>seconds</small></div>
+            </div>
+            <div class="yearbar"><i id="yearFill"></i></div>
+            <p id="yearText" class="muted"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="console">
+        <section class="pane term" aria-labelledby="termTitle">
+          <div class="pane-head"><h2 id="termTitle">Terminal</h2><span id="termUser" class="muted">guest@hny2027</span></div>
+          <div id="termOut" class="term-out" role="log" aria-live="polite" tabindex="0" aria-label="Terminal output"></div>
+          <form id="termForm" class="term-line" autocomplete="off">
+            <label for="termIn"><span class="g">guest</span><span class="b">@2027</span>:~$</label>
+            <input id="termIn" type="text" maxlength="120" spellcheck="false" autocapitalize="none" autocorrect="off" enterkeyhint="send" placeholder="type help" aria-label="Terminal command">
+            <button type="submit">Run</button>
+          </form>
+          <div id="termChips" class="chips" aria-label="Quick commands"></div>
+        </section>
+
+        <section class="pane clock" aria-labelledby="clockTitle">
+          <div class="pane-head"><h2 id="clockTitle">Local clock</h2><span id="clockZone" class="muted"></span></div>
+          <p id="clockTime" class="clock-time">00:00:00</p>
+          <p id="clockDate"></p>
+          <p id="clockUtc" class="muted"></p>
+        </section>
+
+        <section class="pane status" aria-labelledby="statusTitle">
+          <div class="pane-head"><h2 id="statusTitle">Hacker status</h2><span id="linkState" class="live">online</span></div>
+          <dl>
+            <div><dt>Operator</dt><dd id="stAlias">Guest</dd></div>
+            <div><dt>Clearance</dt><dd id="stRank">Recruit</dd></div>
+            <div><dt>Missions</dt><dd id="stMissions">0 of 10</dd></div>
+            <div><dt>Session</dt><dd id="stUptime">00:00:00</dd></div>
+          </dl>
+          <canvas id="pulse" height="56" aria-hidden="true"></canvas>
+        </section>
+
+        <section class="pane logs" aria-labelledby="logTitle">
+          <div class="pane-head"><h2 id="logTitle">System log</h2><button id="logPause" type="button" aria-pressed="false">Pause</button></div>
+          <ol id="logList"></ol>
+        </section>
+
+        <section class="pane quote" aria-labelledby="quoteTitle">
+          <div class="pane-head"><h2 id="quoteTitle">Intercepted wisdom</h2><button id="quoteBtn" type="button">Next quote</button></div>
+          <blockquote><p id="quoteText"></p><cite id="quoteBy"></cite></blockquote>
+        </section>
+      </div>
+    </section>
+
+    <!-- Identity -->
+    <section id="identity" class="band" aria-labelledby="idTitle">
+      <div class="wrap id-grid">
+        <div>
+          <h2 id="idTitle">Forge your hacker identity</h2>
+          <p class="lede">Enter a name. The generator assigns an alias, an ID, a rank, a speciality and one mission for 2027, then prints your card.</p>
+          <form id="idForm" novalidate>
+            <label for="idName">Your name</label>
+            <div class="field">
+              <input id="idName" type="text" maxlength="28" autocomplete="given-name" placeholder="Ada Lovelace" aria-describedby="idError">
+              <button class="btn" type="submit"><span>Generate identity</span></button>
+            </div>
+            <p id="idError" class="error" role="alert"></p>
+          </form>
+          <dl id="idFacts" class="facts" aria-live="polite"></dl>
+          <div class="row">
+            <button id="idDownload" class="btn btn-blue" type="button"><span>Download ID card</span></button>
+            <button id="idReroll" class="btn btn-ghost" type="button"><span>Roll a new identity</span></button>
+          </div>
+          <p class="muted small">Made in your browser. Your name is never sent anywhere.</p>
+        </div>
+        <div class="card-stage" id="cardStage">
+          <canvas id="idCard" width="1200" height="750" role="img" aria-label="Hacker ID card preview"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Missions -->
+    <section id="missions" class="band" aria-labelledby="msTitle">
+      <div class="wrap ms-grid">
+        <aside class="ms-side">
+          <h2 id="msTitle">Cybersecurity missions 2027</h2>
+          <p class="ms-pct"><span id="msPct">0</span><small>%</small></p>
+          <div class="meter" role="progressbar" aria-label="Overall mission progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="msMeter"><i></i></div>
+          <p id="msSummary"></p>
+          <p id="msNext" class="muted"></p>
+          <button id="msReset" class="btn btn-ghost" type="button"><span>Reset progress</span></button>
+        </aside>
+        <div>
+          <div id="msFilter" class="seg" role="group" aria-label="Filter missions">
+            <button type="button" data-f="all" aria-pressed="true">All</button>
+            <button type="button" data-f="open" aria-pressed="false">In progress</button>
+            <button type="button" data-f="done" aria-pressed="false">Complete</button>
+          </div>
+          <ol id="msList" class="ms-list"></ol>
+          <p id="msEmpty" class="muted" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Celebration -->
+    <section id="celebration" aria-labelledby="celTitle">
+      <canvas id="celRain" aria-hidden="true"></canvas>
+      <canvas id="celFx" aria-hidden="true"></canvas>
+      <div class="cel-text">
+        <p class="bye">Goodbye 2026.</p>
+        <h2 id="celTitle" class="glitch" data-text="Hello 2027.">Hello 2027.</h2>
+        <p class="motto"><span>New year.</span> <span>New exploits.</span> <span>New skills.</span></p>
+        <button id="celBtn" class="btn" type="button"><span>Launch fireworks</span></button>
+        <p class="muted small">Tap anywhere in the sky to fire your own.</p>
+      </div>
+    </section>
+
+    <!-- Share -->
+    <section id="share" class="band" aria-labelledby="shTitle">
+      <div class="wrap">
+        <h2 id="shTitle">Broadcast the signal</h2>
+        <p class="lede">Bring your crew into 2027 with you.</p>
+        <div class="sh-list">
+          <button id="shShare" type="button"><b>Share website</b><span>Open your device's share menu</span></button>
+          <button id="shCopy" type="button"><b>Copy website link</b><span>Paste it anywhere</span></button>
+          <button id="shCard" type="button"><b>Download hacker ID card</b><span>PNG, 1200 by 750</span></button>
+          <a id="shInsta" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"><b>Share on Instagram</b><span>Copies a caption, then opens Instagram</span></a>
+          <a id="shLinked" href="https://www.linkedin.com/feed/" target="_blank" rel="noopener noreferrer"><b>Share on LinkedIn</b><span>Opens a post with the link attached</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="band">
+    <div class="wrap">
+      <p class="think">"Think like a hacker. Act like a professional. Stay ethical."</p>
+      <div class="foot-row">
+        <div>
+          <p class="by">Created by Mithlesh Rana</p>
+          <p class="muted">Cybersecurity Enthusiast | Linux Lover | Future Security Researcher</p>
+        </div>
+        <a class="btn btn-ghost" href="#dashboard"><span>Back to top</span></a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- Dialogs -->
+<dialog id="keys" aria-labelledby="keysTitle">
+  <h2 id="keysTitle">Keyboard shortcuts</h2>
+  <dl id="keysList"></dl>
+  <form method="dialog"><button class="btn"><span>Close</span></button></form>
+</dialog>
+
+<dialog id="cardView" aria-labelledby="cvTitle">
+  <h2 id="cvTitle">Your hacker ID card</h2>
+  <img id="cardImg" alt="Your hacker ID card">
+  <p>Press and hold, or right-click, the card to save the image.</p>
+  <form method="dialog"><button class="btn"><span>Close</span></button></form>
+</dialog>
+
+<dialog id="show" aria-labelledby="showTitle">
+  <canvas id="showRain" aria-hidden="true"></canvas>
+  <canvas id="showFx" aria-hidden="true"></canvas>
+  <div class="show-text">
+    <p class="root">Root access granted</p>
+    <h2 id="showTitle">Happy New Year, <span id="showName">Cyber Warrior</span></h2>
+    <p id="showMsg">You found the hidden payload. May your shells be stable, your scope be in writing and every flag be yours. Welcome to 2027.</p>
+    <div class="row">
+      <button id="showAgain" class="btn" type="button"><span>Fire again</span></button>
+      <button id="showClose" class="btn btn-ghost" type="button"><span>Return to base</span></button>
+    </div>
+  </div>
+</dialog>
+
+<div id="toasts" role="status" aria-live="polite"></div>
+<noscript><p class="noscript">This command center needs JavaScript. Turn it on in your browser settings and reload the page.</p></noscript>
+
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/identity.js"></script>
+<script src="js/missions.js"></script>
+<script src="js/terminal.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
